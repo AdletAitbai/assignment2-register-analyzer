@@ -68,6 +68,20 @@ main:
     mov rax, [rbx + rcx*8 + 8]
     mov [elem_fifth], rax
 
+    ; Part 3A: Zero Flag (ZF = 1)
+    mov rax, 25
+    sub rax, 25
+
+    ; Part 3B & 3C: Carry Flag (CF = 1) and Sign Flag (SF = 1)
+    xor rax, rax
+    mov ax, 3
+    sub ax, 5
+
+    ; Part 3D: Overflow Flag (OF = 1, SF = 1)
+    xor rax, rax
+    mov al, 127
+    add al, 1
+
     ; Exit program
     xor eax, eax
     pop rbp
