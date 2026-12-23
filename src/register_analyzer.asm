@@ -10,6 +10,9 @@ section .data
 
     numbers   dq 10, 20, 30, 40, 50
 
+    bit_a     db 0x3C
+    bit_b     db 0x0F
+
 section .bss
     addr_direct    resq 1
     addr_indirect  resq 1
@@ -17,6 +20,11 @@ section .bss
     elem_second    resq 1
     elem_third     resq 1
     elem_fifth     resq 1
+
+    res_and        resb 1
+    res_or         resb 1
+    res_xor        resb 1
+    res_not        resb 1
 
 section .text
 main:
@@ -81,6 +89,27 @@ main:
     xor rax, rax
     mov al, 127
     add al, 1
+
+    ; Part 4A: Bitwise AND (0x3C & 0x0F = 0x0C)
+    xor rax, rax
+    mov al, [bit_a]
+    and al, [bit_b]
+    mov [res_and], al
+
+    ; Part 4B: Bitwise OR (0x3C | 0x0F = 0x3F)
+    mov al, [bit_a]
+    or al, [bit_b]
+    mov [res_or], al
+
+    ; Part 4C: Bitwise XOR (0x3C ^ 0x0F = 0x33)
+    mov al, [bit_a]
+    xor al, [bit_b]
+    mov [res_xor], al
+
+    ; Part 4D: Bitwise NOT (~0x3C = 0xC3; flags unchanged)
+    mov al, [bit_a]
+    not al
+    mov [res_not], al
 
     ; Exit program
     xor eax, eax
