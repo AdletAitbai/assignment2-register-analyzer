@@ -8,7 +8,15 @@ section .data
     byte_data db 0x3A
     word_data dw 0x1234
 
+    numbers   dq 10, 20, 30, 40, 50
+
 section .bss
+    addr_direct    resq 1
+    addr_indirect  resq 1
+    addr_based_idx resq 1
+    elem_second    resq 1
+    elem_third     resq 1
+    elem_fifth     resq 1
 
 section .text
 main:
@@ -28,6 +36,37 @@ main:
     mov al, 0x55
     mov ax, 0x1122
     mov eax, 0xAABBCCDD
+
+    ; Part 2A: register and immediate addressing
+    mov rax, rbx
+    mov rcx, 100
+    mov rdx, 0x1234
+
+    ; Part 2B, Task 1: direct memory addressing (numbers[0] = 10)
+    mov rax, [numbers]
+    mov [addr_direct], rax
+
+    ; Part 2B, Task 2: register indirect addressing (numbers[0] = 10)
+    lea rbx, [numbers]
+    mov rax, [rbx]
+    mov [addr_indirect], rax
+
+    ; Part 2B, Task 3: based-indexed addressing (numbers[2] = 30)
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [addr_based_idx], rax
+
+    ; Part 2B, Task 4: displacement and indexed addressing (numbers[1], [2], [4])
+    mov rax, [rbx + 8]
+    mov [elem_second], rax
+
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]
+    mov [elem_third], rax
+
+    mov rcx, 3
+    mov rax, [rbx + rcx*8 + 8]
+    mov [elem_fifth], rax
 
     ; Exit program
     xor eax, eax
